@@ -1,0 +1,63 @@
+<Window x:Class="InventoryManager.Views.Dialogs.BarcodeScannerDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Barcode Scanner" 
+        Height="400" 
+        Width="600"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0" 
+                   Text="Scan Product Barcode" 
+                   FontSize="24" 
+                   FontWeight="Bold" 
+                   Margin="0,0,0,20"/>
+
+        <!-- Scanner Area -->
+        <Border Grid.Row="1" 
+                Background="#F5F5F5" 
+                CornerRadius="8" 
+                Padding="20">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="📷" FontSize="48" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                <TextBlock Text="Position barcode in front of camera" 
+                           FontSize="16" 
+                           HorizontalAlignment="Center" 
+                           Margin="0,0,0,20"/>
+                
+                <TextBox x:Name="txtBarcode" 
+                         Style="{StaticResource BusinessTextBoxStyle}"
+                         Width="300" 
+                         FontSize="16"
+                         Text="{Binding ScannedBarcode, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="2" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Right" 
+                    Margin="0,20,0,0">
+            <Button x:Name="btnCancel" 
+                    Content="Cancel" 
+                    Style="{StaticResource MaterialDesignOutlinedButton}" 
+                    Width="100" 
+                    Margin="0,0,10,0" 
+                    Click="btnCancel_Click"/>
+            <Button x:Name="btnOK" 
+                    Content="OK" 
+                    Style="{StaticResource MaterialDesignRaisedButton}" 
+                    Width="100" 
+                    Click="btnOK_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

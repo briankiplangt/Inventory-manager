@@ -1,0 +1,193 @@
+<Window x:Class="InventoryManager.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:viewmodels="clr-namespace:InventoryManager.ViewModels"
+        xmlns:pages="clr-namespace:InventoryManager.Views.Pages"
+        Title="Inventory Manager - Main Application" 
+        Height="900" 
+        Width="1400"
+        MinHeight="800"
+        MinWidth="1200"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Background="{StaticResource DarkBackground}">
+
+    <!-- DataTemplate Mapping - This is the magic! -->
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type viewmodels:DashboardViewModel}">
+            <pages:DashboardView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewmodels:ProductsViewModel}">
+            <pages:ProductsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewmodels:SuppliersViewModel}">
+            <pages:SuppliersView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewmodels:InventoryViewModel}">
+            <pages:InventoryView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewmodels:PurchaseOrdersViewModel}">
+            <pages:PurchaseOrdersView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewmodels:SalesViewModel}">
+            <pages:SalesView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewmodels:ReportsViewModel}">
+            <pages:ReportsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewmodels:SettingsViewModel}">
+            <pages:SettingsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewmodels:UsersViewModel}">
+            <pages:UsersView/>
+        </DataTemplate>
+        
+        <Style x:Key="BusinessButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#1976D2"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,10"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="4" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#1565C0"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#0D47A1"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        
+        <!-- CodeWars-Inspired Navigation Sidebar -->
+        <Border Grid.Column="0" Background="{StaticResource SidebarBackground}">
+            <Border.Effect>
+                <DropShadowEffect Color="Black" BlurRadius="20" ShadowDepth="0" Opacity="0.7"/>
+            </Border.Effect>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <!-- Header with CodeWars-style accent -->
+                <Border Grid.Row="0" Background="{StaticResource HeaderBackground}" Padding="20">
+                    <StackPanel>
+                        <!-- Icon with glow effect -->
+                        <Ellipse Width="50" Height="50" Fill="{StaticResource AccentRed}" Margin="0,0,0,15">
+                            <Ellipse.Effect>
+                                <DropShadowEffect Color="#FF6B6B" BlurRadius="15" Opacity="0.6"/>
+                            </Ellipse.Effect>
+                        </Ellipse>
+                        <TextBlock Text="📦 Inventory Manager" FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Center"/>
+                        <!-- User badge -->
+                        <Border Background="{StaticResource CardBackground}" CornerRadius="12" Padding="10,5" Margin="0,10,0,0">
+                            <TextBlock Text="{Binding CurrentUser.Username}" FontSize="12" Foreground="{StaticResource TextSecondary}" HorizontalAlignment="Center"/>
+                        </Border>
+                    </StackPanel>
+                </Border>
+                
+                <!-- Navigation Menu with dark theme -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,15,0,0">
+                    <StackPanel>
+                        <Button Content="📊 Dashboard" 
+                                Style="{StaticResource BusinessButtonStyle}" 
+                                Margin="10,5" 
+                                HorizontalAlignment="Stretch"
+                                Command="{Binding NavigateCommand}"
+                                CommandParameter="Dashboard"/>
+                        
+                        <Button Content="📦 Products" 
+                                Style="{StaticResource BusinessButtonStyle}" 
+                                Margin="10,5" 
+                                HorizontalAlignment="Stretch"
+                                Command="{Binding NavigateCommand}"
+                                CommandParameter="Products"/>
+                        
+                        <Button Content="🏢 Suppliers" 
+                                Style="{StaticResource BusinessButtonStyle}" 
+                                Margin="10,5" 
+                                HorizontalAlignment="Stretch"
+                                Command="{Binding NavigateCommand}"
+                                CommandParameter="Suppliers"/>
+                        
+                        <Button Content="📋 Inventory" 
+                                Style="{StaticResource BusinessButtonStyle}" 
+                                Margin="10,5" 
+                                HorizontalAlignment="Stretch"
+                                Command="{Binding NavigateCommand}"
+                                CommandParameter="Inventory"/>
+                        
+                        <Button Content="🛒 Purchase Orders" 
+                                Style="{StaticResource BusinessButtonStyle}" 
+                                Margin="10,5" 
+                                HorizontalAlignment="Stretch"
+                                Command="{Binding NavigateCommand}"
+                                CommandParameter="PurchaseOrders"/>
+                        
+                        <Button Content="💰 Sales" 
+                                Style="{StaticResource BusinessButtonStyle}" 
+                                Margin="10,5" 
+                                HorizontalAlignment="Stretch"
+                                Command="{Binding NavigateCommand}"
+                                CommandParameter="Sales"/>
+                        
+                        <Button Content="📈 Reports" 
+                                Style="{StaticResource BusinessButtonStyle}" 
+                                Margin="10,5" 
+                                HorizontalAlignment="Stretch"
+                                Command="{Binding NavigateCommand}"
+                                CommandParameter="Reports"/>
+                        
+                        <Button Content="👥 Users" 
+                                Style="{StaticResource BusinessButtonStyle}" 
+                                Margin="10,5" 
+                                HorizontalAlignment="Stretch"
+                                Command="{Binding NavigateCommand}"
+                                CommandParameter="Users"/>
+                        
+                        <Button Content="⚙️ Settings" 
+                                Style="{StaticResource BusinessButtonStyle}" 
+                                Margin="10,5" 
+                                HorizontalAlignment="Stretch"
+                                Command="{Binding NavigateCommand}"
+                                CommandParameter="Settings"/>
+                    </StackPanel>
+                </ScrollViewer>
+                
+                <!-- CodeWars-style Logout Button -->
+                <Button Grid.Row="2" 
+                        Content="🚪 Logout"
+                        Style="{StaticResource BusinessButtonStyle}"
+                        Margin="10,10,10,20"
+                        Command="{Binding LogoutCommand}"/>
+            </Grid>
+        </Border>
+        
+        <!-- Main Content Area - The Magic Happens Here! -->
+        <!-- ContentControl automatically picks the right UserControl based on CurrentViewModel type -->
+        <ContentControl Grid.Column="1" Content="{Binding CurrentViewModel}"/>
+        
+    </Grid>
+</Window>

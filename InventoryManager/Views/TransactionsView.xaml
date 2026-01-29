@@ -1,0 +1,269 @@
+<UserControl x:Class="InventoryManager.Views.TransactionsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F8FAFC">
+
+    <UserControl.Resources>
+        <Style x:Key="TabCard" TargetType="Border">
+            <Setter Property="Padding" Value="25"/>
+            <Setter Property="Margin" Value="0,0,0,20"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Page Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,25">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="🔄" 
+                           FontSize="32" 
+                           Foreground="#1976D2" 
+                           Margin="0,0,15,0"/>
+                <StackPanel>
+                    <TextBlock Text="Transaction Management" 
+                               FontSize="28" 
+                               FontWeight="Bold" 
+                               Foreground="#1976D2"/>
+                    <TextBlock Text="Manage purchase orders, sales, and inventory adjustments" 
+                               FontSize="14" 
+                               Foreground="Gray"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <TabControl x:Name="tabControl" 
+                    Grid.Row="1"
+                    Background="White">
+            
+            <!-- Purchase Orders Tab -->
+            <TabItem Header="PURCHASE ORDERS">
+                <Grid Margin="20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- PO Toolbar -->
+                    <Border Grid.Row="0" Style="{StaticResource TabCard}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" 
+                                    Background="#F5F5F5" 
+                                    CornerRadius="5" 
+                                    Padding="15" 
+                                    Margin="0,0,20,0">
+                                <TextBox x:Name="txtSearchPO" 
+                                         Style="{StaticResource MaterialDesignFloatingHintTextBox}" 
+                                         BorderThickness="0" 
+                                         Background="Transparent"/>
+                            </Border>
+
+                            <ComboBox x:Name="cmbPOStatusFilter" 
+                                      Grid.Column="1" 
+                                      Width="150" 
+                                      Margin="0,0,15,0"/>
+
+                            <Button x:Name="btnNewPO" 
+                                    Grid.Column="2" 
+                                    Content="NEW PO" 
+                                    Style="{StaticResource MaterialDesignRaisedButton}" 
+                                    Background="#4CAF50" 
+                                    Height="40"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Purchase Orders DataGrid -->
+                    <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="0">
+                        <DataGrid x:Name="dgPurchaseOrders" 
+                                  AutoGenerateColumns="False" 
+                                  CanUserAddRows="False" 
+                                  IsReadOnly="True" 
+                                  SelectionMode="Single" 
+                                  GridLinesVisibility="Horizontal" 
+                                  HeadersVisibility="Column">
+                            
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="PO Number" Binding="{Binding PONumber}" Width="120"/>
+                                <DataGridTextColumn Header="Supplier" Binding="{Binding SupplierName}" Width="150"/>
+                                <DataGridTextColumn Header="Date" Binding="{Binding OrderDate, StringFormat=yyyy-MM-dd}" Width="100"/>
+                                <DataGridTextColumn Header="Total" Binding="{Binding TotalAmount, StringFormat=C}" Width="100"/>
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100"/>
+                                
+                                <DataGridTemplateColumn Header="Actions" Width="120">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Button Style="{StaticResource MaterialDesignIconButton}" Margin="2">
+                                                    <TextBlock Text="👁️" FontSize="12"/>
+                                                </Button>
+                                                <Button Style="{StaticResource MaterialDesignIconButton}" Margin="2">
+                                                    <TextBlock Text="✏️" FontSize="12"/>
+                                                </Button>
+                                                <Button Style="{StaticResource MaterialDesignIconButton}" Margin="2">
+                                                    <TextBlock Text="🚚" FontSize="12"/>
+                                                </Button>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- Sales Tab -->
+            <TabItem Header="SALES">
+                <Grid Margin="20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Sales Toolbar -->
+                    <Border Grid.Row="0" Padding="20" Margin="0,0,0,20" Background="White" CornerRadius="8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox x:Name="txtSearchSales" 
+                                     Grid.Column="0" 
+                                     Style="{StaticResource MaterialDesignFloatingHintTextBox}" 
+                                     Margin="0,0,20,0"/>
+
+                            <ComboBox x:Name="cmbSaleStatusFilter" 
+                                      Grid.Column="1" 
+                                      Width="150" 
+                                      Margin="0,0,10,0"/>
+
+                            <Button x:Name="btnNewSale" 
+                                    Grid.Column="2" 
+                                    Content="NEW SALE" 
+                                    Style="{StaticResource MaterialDesignRaisedButton}" 
+                                    Height="40"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Sales DataGrid -->
+                    <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="0">
+                        <DataGrid x:Name="dgSales" 
+                                  AutoGenerateColumns="False" 
+                                  CanUserAddRows="False" 
+                                  IsReadOnly="True" 
+                                  SelectionMode="Single" 
+                                  GridLinesVisibility="Horizontal" 
+                                  HeadersVisibility="Column">
+                            
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Sale ID" Binding="{Binding SaleId}" Width="100"/>
+                                <DataGridTextColumn Header="Customer" Binding="{Binding CustomerName}" Width="150"/>
+                                <DataGridTextColumn Header="Date" Binding="{Binding SaleDate, StringFormat=yyyy-MM-dd}" Width="100"/>
+                                <DataGridTextColumn Header="Total" Binding="{Binding TotalAmount, StringFormat=C}" Width="100"/>
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100"/>
+                                
+                                <DataGridTemplateColumn Header="Actions" Width="120">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Button Style="{StaticResource MaterialDesignIconButton}" Margin="2">
+                                                    <TextBlock Text="👁️" FontSize="12"/>
+                                                </Button>
+                                                <Button Style="{StaticResource MaterialDesignIconButton}" Margin="2">
+                                                    <TextBlock Text="🖨️" FontSize="12"/>
+                                                </Button>
+                                                <Button Style="{StaticResource MaterialDesignIconButton}" Margin="2">
+                                                    <TextBlock Text="✏️" FontSize="12"/>
+                                                </Button>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- Adjustments Tab -->
+            <TabItem Header="ADJUSTMENTS">
+                <Grid Margin="20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Adjustments Toolbar -->
+                    <Border Grid.Row="0" Padding="20" Margin="0,0,0,20" Background="White" CornerRadius="8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox x:Name="txtSearchAdjustments" 
+                                     Grid.Column="0" 
+                                     Style="{StaticResource MaterialDesignFloatingHintTextBox}" 
+                                     Margin="0,0,20,0"/>
+
+                            <ComboBox x:Name="cmbAdjustmentTypeFilter" 
+                                      Grid.Column="1" 
+                                      Width="150" 
+                                      Margin="0,0,10,0"/>
+
+                            <Button x:Name="btnNewAdjustment" 
+                                    Grid.Column="2" 
+                                    Content="NEW ADJUSTMENT" 
+                                    Style="{StaticResource MaterialDesignRaisedButton}" 
+                                    Height="40"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Adjustments DataGrid -->
+                    <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="0">
+                        <DataGrid x:Name="dgAdjustments" 
+                                  AutoGenerateColumns="False" 
+                                  CanUserAddRows="False" 
+                                  IsReadOnly="True" 
+                                  SelectionMode="Single" 
+                                  GridLinesVisibility="Horizontal" 
+                                  HeadersVisibility="Column">
+                            
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Adjustment ID" Binding="{Binding AdjustmentId}" Width="120"/>
+                                <DataGridTextColumn Header="Product" Binding="{Binding ProductName}" Width="150"/>
+                                <DataGridTextColumn Header="Type" Binding="{Binding AdjustmentType}" Width="100"/>
+                                <DataGridTextColumn Header="Quantity" Binding="{Binding Quantity}" Width="80"/>
+                                <DataGridTextColumn Header="Date" Binding="{Binding AdjustmentDate, StringFormat=yyyy-MM-dd}" Width="100"/>
+                                
+                                <DataGridTemplateColumn Header="Actions" Width="80">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Style="{StaticResource MaterialDesignIconButton}" Margin="2">
+                                                <TextBlock Text="👁️" FontSize="12"/>
+                                            </Button>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Border>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

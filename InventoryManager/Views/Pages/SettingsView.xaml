@@ -1,0 +1,153 @@
+<UserControl x:Class="InventoryManager.Views.Pages.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#1976D2" Padding="20">
+            <Grid>
+                <TextBlock Text="System Settings" FontSize="24" Foreground="White" FontWeight="Bold" HorizontalAlignment="Left"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="btnSave" Content="💾 Save Settings" Background="#4CAF50" Foreground="White" BorderThickness="0" 
+                            Padding="15,8" Margin="0,0,10,0" Command="{Binding SaveSettingsCommand}" Cursor="Hand"/>
+                    <Button x:Name="btnReset" Content="🔄 Reset" Background="#FF9800" Foreground="White" BorderThickness="0" 
+                            Padding="15,8" Command="{Binding ResetSettingsCommand}" Cursor="Hand"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        
+        <!-- Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20">
+                
+                <!-- General Settings -->
+                <Border Background="White" CornerRadius="8" Padding="20" BorderBrush="#E0E0E0" BorderThickness="1" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="⚙️ General Settings" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                        
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Company Name:" VerticalAlignment="Center" FontWeight="Medium"/>
+                            <TextBox x:Name="txtCompanyName" Grid.Column="1" Text="{Binding CompanyName}" Padding="10" BorderBrush="#E0E0E0" BorderThickness="1"/>
+                        </Grid>
+                        
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Company Address:" VerticalAlignment="Center" FontWeight="Medium"/>
+                            <TextBox x:Name="txtCompanyAddress" Grid.Column="1" Text="{Binding CompanyAddress}" Padding="10" BorderBrush="#E0E0E0" BorderThickness="1"/>
+                        </Grid>
+                        
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Default Currency:" VerticalAlignment="Center" FontWeight="Medium"/>
+                            <ComboBox x:Name="cmbCurrency" Grid.Column="1" ItemsSource="{Binding CurrencyOptions}" SelectedItem="{Binding Currency}" 
+                                      Padding="10" BorderBrush="#E0E0E0" BorderThickness="1"/>
+                        </Grid>
+                        
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Time Zone:" VerticalAlignment="Center" FontWeight="Medium"/>
+                            <ComboBox x:Name="cmbTimezone" Grid.Column="1" ItemsSource="{Binding TimezoneOptions}" SelectedItem="{Binding Timezone}" 
+                                      Padding="10" BorderBrush="#E0E0E0" BorderThickness="1"/>
+                        </Grid>
+                        
+                        <CheckBox x:Name="chkBackups" Content="Enable automatic backups" IsChecked="{Binding EnableBackups}" Margin="0,10,0,0"/>
+                        <CheckBox x:Name="chkNotifications" Content="Enable notifications" IsChecked="{Binding EnableNotifications}" Margin="0,5,0,0"/>
+                        <CheckBox x:Name="chkAuditLog" Content="Enable audit logging" IsChecked="{Binding EnableAuditLog}" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+                
+                <!-- Inventory Settings -->
+                <Border Background="White" CornerRadius="8" Padding="20" BorderBrush="#E0E0E0" BorderThickness="1" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="📦 Inventory Settings" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                        
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Low Stock Threshold:" VerticalAlignment="Center" FontWeight="Medium"/>
+                            <TextBox x:Name="txtLowStock" Grid.Column="1" Text="{Binding LowStockThreshold}" Padding="10" BorderBrush="#E0E0E0" BorderThickness="1"/>
+                        </Grid>
+                        
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Critical Stock Threshold:" VerticalAlignment="Center" FontWeight="Medium"/>
+                            <TextBox x:Name="txtCriticalStock" Grid.Column="1" Text="{Binding CriticalStockThreshold}" Padding="10" BorderBrush="#E0E0E0" BorderThickness="1"/>
+                        </Grid>
+                        
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="SKU Format:" VerticalAlignment="Center" FontWeight="Medium"/>
+                            <TextBox x:Name="txtSkuFormat" Grid.Column="1" Text="{Binding SkuFormat}" Padding="10" BorderBrush="#E0E0E0" BorderThickness="1"/>
+                        </Grid>
+                        
+                        <CheckBox x:Name="chkAutoReorder" Content="Enable auto-reorder" IsChecked="{Binding AutoReorderEnabled}" Margin="0,10,0,0"/>
+                        <CheckBox x:Name="chkSerialNumbers" Content="Track serial numbers" IsChecked="{Binding TrackSerialNumbers}" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+                
+                <!-- Security Settings -->
+                <Border Background="White" CornerRadius="8" Padding="20" BorderBrush="#E0E0E0" BorderThickness="1" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="🔒 Security Settings" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                        
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Session Timeout (min):" VerticalAlignment="Center" FontWeight="Medium"/>
+                            <TextBox x:Name="txtSessionTimeout" Grid.Column="1" Text="{Binding SessionTimeoutMinutes}" Padding="10" BorderBrush="#E0E0E0" BorderThickness="1"/>
+                        </Grid>
+                        
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Min Password Length:" VerticalAlignment="Center" FontWeight="Medium"/>
+                            <TextBox x:Name="txtPasswordLength" Grid.Column="1" Text="{Binding PasswordMinLength}" Padding="10" BorderBrush="#E0E0E0" BorderThickness="1"/>
+                        </Grid>
+                        
+                        <CheckBox x:Name="chkTwoFactor" Content="Require two-factor authentication" IsChecked="{Binding EnableTwoFactor}" Margin="0,10,0,0"/>
+                        <CheckBox x:Name="chkSpecialChars" Content="Require special characters in passwords" IsChecked="{Binding RequireSpecialCharacters}" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+                
+                <!-- Action Buttons -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+                    <Button x:Name="btnBackupNow" Content="💾 Backup Now" Background="#2196F3" Foreground="White" BorderThickness="0" 
+                            Padding="20,12" Margin="0,0,10,0" Command="{Binding BackupNowCommand}" Cursor="Hand"/>
+                    <Button x:Name="btnTestEmail" Content="📧 Test Email" Background="#9C27B0" Foreground="White" BorderThickness="0" 
+                            Padding="20,12" Margin="10,0,0,0" Command="{Binding TestEmailCommand}" Cursor="Hand"/>
+                </StackPanel>
+                
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

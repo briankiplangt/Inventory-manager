@@ -1,0 +1,279 @@
+<Window x:Class="InventoryManager.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Inventory Manager - Login" 
+        Height="800" 
+        Width="1200"
+        MinHeight="700"
+        MinWidth="1000"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        Background="{StaticResource DarkBackground}">
+    
+    <Window.Resources>
+        <!-- Clean Modern Styles -->
+        <Style x:Key="ModernButton" TargetType="Button" BasedOn="{StaticResource BusinessButtonStyle}">
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        
+        <Style x:Key="ModernTextBox" TargetType="TextBox" BasedOn="{StaticResource BusinessTextBoxStyle}">
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="0,0,0,20"/>
+        </Style>
+        
+        <Style x:Key="ModernPasswordBox" TargetType="PasswordBox" BasedOn="{StaticResource BusinessPasswordBoxStyle}">
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="0,0,0,20"/>
+        </Style>
+    </Window.Resources>
+
+    <!-- CodeWars-Inspired Dark Login Container -->
+    <Border Background="{StaticResource CardBackground}" 
+            CornerRadius="15" 
+            Margin="20">
+        <Border.Effect>
+            <DropShadowEffect Color="Black" 
+                              Opacity="0.7" 
+                              ShadowDepth="8" 
+                              BlurRadius="25"/>
+        </Border.Effect>
+        
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="450"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Panel - CodeWars Dark Gradient -->
+            <Grid Grid.Column="0">
+                <Grid.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#2a1a1a" Offset="0"/>
+                        <GradientStop Color="#1a1a1a" Offset="0.5"/>
+                        <GradientStop Color="#FF6B6B" Offset="1"/>
+                    </LinearGradientBrush>
+                </Grid.Background>
+                
+                <!-- CodeWars-style Background Pattern -->
+                <Canvas Opacity="0.15">
+                    <Ellipse Width="200" Height="200" Fill="{StaticResource AccentRed}" Canvas.Left="-50" Canvas.Top="100"/>
+                    <Ellipse Width="150" Height="150" Fill="{StaticResource AccentOrange}" Canvas.Left="400" Canvas.Top="300"/>
+                    <Ellipse Width="100" Height="100" Fill="{StaticResource AccentRed}" Canvas.Left="200" Canvas.Top="450"/>
+                </Canvas>
+                
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="60">
+                    <!-- Logo with CodeWars-style glow -->
+                    <Border Background="{StaticResource CardBackground}" 
+                            CornerRadius="60" 
+                            Width="120" 
+                            Height="120" 
+                            Margin="0,0,0,30">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#FF6B6B" BlurRadius="20" Opacity="0.6"/>
+                        </Border.Effect>
+                        <TextBlock Text="📦" 
+                                   FontSize="60" 
+                                   HorizontalAlignment="Center" 
+                                   VerticalAlignment="Center"/>
+                    </Border>
+                    
+                    <TextBlock x:Name="lblAppName" 
+                               Text="Inventory Manager" 
+                               FontSize="36" 
+                               FontWeight="Bold" 
+                               Foreground="{StaticResource TextPrimary}" 
+                               HorizontalAlignment="Center" 
+                               Margin="0,0,0,15"/>
+                    
+                    <TextBlock Text="Professional Inventory Management System" 
+                               FontSize="18" 
+                               Foreground="{StaticResource TextSecondary}" 
+                               HorizontalAlignment="Center" 
+                               TextWrapping="Wrap" 
+                               TextAlignment="Center" 
+                               Opacity="0.9" 
+                               Margin="0,0,0,30"/>
+                    
+                    <!-- Feature Highlights -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <StackPanel Orientation="Vertical" Margin="0,0,40,0">
+                            <TextBlock Text="🔒" FontSize="28" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Secure" FontSize="14" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Vertical" Margin="0,0,40,0">
+                            <TextBlock Text="⚡" FontSize="28" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Fast" FontSize="14" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Vertical">
+                            <TextBlock Text="☁️" FontSize="28" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Reliable" FontSize="14" Foreground="{StaticResource TextPrimary}" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <!-- Right Panel - Dark Login Form -->
+            <Grid Grid.Column="1" Background="{StaticResource CardBackground}">
+                <!-- Close Button -->
+                <Button Content="✕" 
+                        HorizontalAlignment="Right" 
+                        VerticalAlignment="Top" 
+                        Margin="15" 
+                        Width="32" 
+                        Height="32"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        FontSize="16"
+                        Cursor="Hand"
+                        Click="CloseButton_Click"/>
+                
+                <TabControl x:Name="tabControl" 
+                            Margin="40,60,40,40">
+                    
+                    <!-- Login Tab -->
+                    <TabItem Header="LOGIN">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel Margin="20" VerticalAlignment="Center">
+                                <TextBlock Text="Welcome Back!" 
+                                           FontSize="28" 
+                                           FontWeight="Bold" 
+                                           Foreground="{StaticResource AccentRed}" 
+                                           Margin="0,0,0,10" 
+                                           HorizontalAlignment="Center"/>
+                                
+                                <TextBlock Text="Sign in to your account" 
+                                           FontSize="14" 
+                                           Foreground="{StaticResource TextSecondary}" 
+                                           Margin="0,0,0,40" 
+                                           HorizontalAlignment="Center"/>
+
+                                <TextBlock Text="Username:" FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,5"/>
+                                <TextBox x:Name="txtUsername" 
+                                         Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
+                                         Style="{StaticResource ModernTextBox}"/>
+
+                                <TextBlock Text="Password:" FontSize="12" Foreground="Gray" Margin="0,0,0,5"/>
+                                <PasswordBox x:Name="txtPassword" 
+                                             Style="{StaticResource ModernPasswordBox}"/>
+
+                                <Grid Margin="0,0,0,30">
+                                    <CheckBox x:Name="chkRememberMe" 
+                                              IsChecked="{Binding RememberMe}"
+                                              Content="Remember me" 
+                                              HorizontalAlignment="Left" 
+                                              VerticalAlignment="Center"/>
+                                    
+                                    <Button x:Name="btnForgotPassword" 
+                                            Content="Forgot Password?" 
+                                            HorizontalAlignment="Right" 
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Foreground="#1976D2" 
+                                            FontSize="12"
+                                            Cursor="Hand"/>
+                                </Grid>
+
+                                <Button x:Name="btnLogin" 
+                                        Content="SIGN IN" 
+                                        Style="{StaticResource ModernButton}" 
+                                        Background="#1976D2" 
+                                        Margin="0,0,0,20"
+                                        Command="{Binding LoginCommand}"/>
+
+                                <!-- Error Message Display -->
+                                <TextBlock Text="{Binding ErrorMessage}" 
+                                           Foreground="#F44336" 
+                                           TextWrapping="Wrap" 
+                                           Margin="0,10,0,0" 
+                                           HorizontalAlignment="Center" 
+                                           FontSize="12"/>
+
+                                <!-- Success Message Display -->
+                                <TextBlock Text="{Binding SuccessMessage}" 
+                                           Foreground="#4CAF50" 
+                                           TextWrapping="Wrap" 
+                                           Margin="0,10,0,0" 
+                                           HorizontalAlignment="Center" 
+                                           FontSize="12"/>
+
+                                <!-- Loading Indicator -->
+                                <TextBlock Text="{Binding BusyMessage}" 
+                                           Foreground="#1976D2" 
+                                           TextWrapping="Wrap" 
+                                           Margin="0,10,0,0" 
+                                           HorizontalAlignment="Center" 
+                                           FontSize="12"/>
+                                           
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                                    <TextBlock Text="Test Credentials: " FontSize="10" Foreground="Gray"/>
+                                    <TextBlock Text="admin / admin123" FontSize="10" Foreground="#1976D2" FontWeight="Bold"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
+
+                    <!-- Register Tab -->
+                    <TabItem Header="REGISTER">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel Margin="20">
+                                <TextBlock Text="Create Account" 
+                                           FontSize="28" 
+                                           FontWeight="Bold" 
+                                           Foreground="#1976D2" 
+                                           Margin="0,0,0,10" 
+                                           HorizontalAlignment="Center"/>
+                                
+                                <TextBlock Text="Join our inventory management platform" 
+                                           FontSize="14" 
+                                           Foreground="Gray" 
+                                           Margin="0,0,0,30" 
+                                           HorizontalAlignment="Center"/>
+
+                                <TextBlock Text="Full Name:" FontSize="12" Foreground="Gray" Margin="0,0,0,5"/>
+                                <TextBox x:Name="txtFullName" 
+                                         Style="{StaticResource ModernTextBox}"/>
+
+                                <TextBlock Text="Username:" FontSize="12" Foreground="Gray" Margin="0,0,0,5"/>
+                                <TextBox x:Name="txtRegUsername" 
+                                         Style="{StaticResource ModernTextBox}"/>
+
+                                <TextBlock Text="Email:" FontSize="12" Foreground="Gray" Margin="0,0,0,5"/>
+                                <TextBox x:Name="txtRegEmail" 
+                                         Style="{StaticResource ModernTextBox}"/>
+
+                                <TextBlock Text="Password:" FontSize="12" Foreground="Gray" Margin="0,0,0,5"/>
+                                <PasswordBox x:Name="txtRegPassword" 
+                                             Style="{StaticResource ModernPasswordBox}"/>
+
+                                <TextBlock Text="Confirm Password:" FontSize="12" Foreground="Gray" Margin="0,0,0,5"/>
+                                <PasswordBox x:Name="txtConfirmPassword" 
+                                             Style="{StaticResource ModernPasswordBox}"/>
+
+                                <CheckBox Content="I agree to the Terms of Service and Privacy Policy" 
+                                          Margin="0,0,0,25" 
+                                          FontSize="12"/>
+
+                                <Button x:Name="btnRegister" 
+                                        Content="CREATE ACCOUNT" 
+                                        Style="{StaticResource ModernButton}" 
+                                        Background="#4CAF50" 
+                                        Margin="0,0,0,20"/>
+
+                                <TextBlock x:Name="lblRegisterError" 
+                                           Foreground="#F44336" 
+                                           TextWrapping="Wrap" 
+                                           Margin="0,10,0,0" 
+                                           HorizontalAlignment="Center" 
+                                           FontSize="12"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
+                </TabControl>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
